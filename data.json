@@ -1,0 +1,16 @@
+[
+  {
+    "id": "9ba0f9b9-4aaf-42d1-bb8a-1ae22706b4da",
+    "name": "пакет",
+    "category": "2",
+    "qty": 3,
+    "price": 45
+  },
+  {
+    "id": "e91e4b9d-d387-4d85-8b6f-82400e38e67e",
+    "name": "Елка",
+    "category": "Новый год",
+    "qty": 2,
+    "price": 2000
+  }
+]

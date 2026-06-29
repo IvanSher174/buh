@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Учет продукции магазина</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="page-header">
+      <div class="title">Учет продукции магазина</div>
+      <div class="subtitle">Добавляйте товары, контролируйте остатки и стоимость. Данные сохраняются локально в браузере.</div>
+    </header>
+
+    <section class="layout">
+      <div class="card">
+        <form id="product-form" class="form-grid" autocomplete="off">
+          <div>
+            <label for="name">Наименование товара</label>
+            <input id="name" type="text" placeholder="Например, Кофе зерновой" required />
+          </div>
+          <div>
+            <label for="category">Категория</label>
+            <input id="category" type="text" list="category-list" placeholder="Например, Напитки" required />
+            <datalist id="category-list"></datalist>
+          </div>
+          <div>
+            <label for="qty">Количество (шт.)</label>
+            <input id="qty" type="number" min="0" step="1" placeholder="0" required />
+          </div>
+          <div>
+            <label for="price">Цена за штуку</label>
+            <input id="price" type="number" min="0" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submit-btn">Добавить позицию</button>
+            <button class="btn btn-ghost" type="button" id="reset-btn">Сбросить форму</button>
+          </div>
+          <div class="summary" id="form-hint">Заполните форму и нажмите «Добавить позицию».</div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input class="search" id="search" type="text" placeholder="Поиск по товарам" />
+          <select class="filter" id="category-filter">
+            <option value="">Все категории</option>
+          </select>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost" type="button" id="connect-btn">Подключить файл</button>
+            <span class="pill" id="count-pill">0 позиций</span>
+          </div>
+        </div>
+        <div class="sync-bar">
+          <span class="sync-label">Синхронизация:</span>
+          <span class="sync-status" id="sync-status">Файл не подключен</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Наименование</th>
+                <th>Категория</th>
+                <th>Количество</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <div id="empty" class="empty" hidden>
+            Пока нет ни одной позиции. Добавьте первый товар слева.
+          </div>
+        </div>
+
+        <div class="summary" id="totals"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
